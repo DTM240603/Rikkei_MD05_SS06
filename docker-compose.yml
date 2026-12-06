@@ -16,9 +16,9 @@ services:
       timeout: 5s
       retries: 10
 
-  banking-app:
+  account-service:
     build: .
-    container_name: banking-app
+    container_name: account-service
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://core-db:5432/banking_db
       SPRING_DATASOURCE_USERNAME: postgres

@@ -9,6 +9,6 @@ RUN gradle bootJar --no-daemon -x test
 # ===== Stage 2: Runtime =====
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /app/build/libs/banking-app.jar app.jar
+COPY --from=build /app/build/libs/account-service.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -1,6 +1,6 @@
 spring:
   application:
-    name: banking-app
+    name: account-service
   datasource:
     # Gia tri mac dinh cho local; trong container se bi ghi de boi bien moi truong
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/banking_db}
