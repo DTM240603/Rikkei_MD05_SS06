@@ -6,15 +6,17 @@ services:
       POSTGRES_DB: banking_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
+    # Khong mapping port 5432 ra host: chi cac service trong banking-network moi truy cap duoc DB
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - banking-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d banking_db"]
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
 
   account-service:
     build: .
@@ -25,9 +27,18 @@ services:
       SPRING_DATASOURCE_PASSWORD: postgres
     ports:
       - "8080:8080"
+    networks:
+      - banking-network
     depends_on:
       core-db:
         condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  banking-network:
+    name: banking-network
+    driver: bridge
 
 volumes:
-  pgdata:
+  pg-data:
+    name: pg-data
